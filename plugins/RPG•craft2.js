@@ -1,4 +1,4 @@
-let { MessageType } = (await import('@whiskeysockets/baileys')).default
+let { MessageType } = (await import('@whiskeysockets/baileys'))
 
 let handler  = async (m, { conn, command, args, usedPrefix, DevMode }) => {
   let type = (args[0] || '').toLowerCase()
