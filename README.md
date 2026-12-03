@@ -76,7 +76,9 @@ ESCRIBE LOS SIGUIENTES COMANDOS UNO POR UNO:
 > node .
 ```
 
-## `COLABORADORES DEL BOT` 
+<div align="center">
+<hr>
+<h3 align="center">COLABORADORES DEL BOT</h3>
 <table>
   <tr>
     <td align="center" width="260">
@@ -85,14 +87,15 @@ ESCRIBE LOS SIGUIENTES COMANDOS UNO POR UNO:
     </td>
     <td align="center" width="260">
       <a href="https://github.com/yorman-lopez"><img src="https://github.com/yorman-lopez.png" width="200" height="200" alt="Yorman :D"/></a>
-      <br><b>Yorman</b>
+      <br><b>@yorman.lopez</b>
     </td>
   </tr>
 </table>
+</div>
 
 <div align="center">
-  <h1 align="center">EDITOR Y PROPIETARIO DEL BOT</h1>
-
+<hr>
+<h3 align="center">EDITOR Y PROPIETARIO DEL BOT</h3>
 <a href="https://github.com/ALBERTO9883"><img src="https://github.com/ALBERTO9883.png" width="300" height="300" alt="ALBERTO9883"/></a>
 
 `NyanCatBot-MD _ By Alberto Acosta`
