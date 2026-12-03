@@ -11,7 +11,7 @@
 NyanCatBot-MD **sigue siendo funcional** y puedes continuar usándolo, pero ya no recibirá nuevas funciones.
 Hemos desarrollado un proyecto más completo, moderno y mejor optimizado: **Chill Bot**.
 
-Te invitamos a visitar al nuevo proyecto para disfrutar de mejoras, mayor estabilidad y soporte activo.
+Te invitamos a visitar el nuevo proyecto para disfrutar de mejoras, mayor estabilidad y soporte activo.
 
 <a href="https://chat.whatsapp.com/KiLII7C1ZCE0Ptand7LXCt?s=cl&p=i&iam=2" target="blank"><img src="https://img.shields.io/badge/UNIRSE_A_CHILL_BOT-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" /></a>
 <br>
