@@ -42,6 +42,7 @@ Te invitamos a visitar el nuevo proyecto para disfrutar de mejoras, mayor estabi
 <a href="http://wa.me/50499698072" target="blank"><img src="https://img.shields.io/badge/ALBERTO_ACOSTA-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" />
 <a href="http://wa.me/19045209846" target="blank"><img src="https://img.shields.io/badge/HAROLD_MENDOZA_COLAB.1-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" />
 <a href="http://wa.me/50246028932" target="blank"><img src="https://img.shields.io/badge/SIN_NOMBRE_COLAB.2-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" />
+<a href="http://wa.me/573012949069" target="blank"><img src="https://img.shields.io/badge/YORMAN_COLAB.3-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" />
   </a>
 ### `GRUPO DE WHATSAPP`
 <a href="https://chat.whatsapp.com/D2kkLywqKa0G3IfIm7eNf2" target="blank"><img src="https://img.shields.io/badge/NyanCat_Support-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" />
