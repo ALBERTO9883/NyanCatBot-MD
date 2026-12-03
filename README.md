@@ -1,21 +1,24 @@
-<!-- Aviso sobre el estado del proyecto -->
+<h1 align='center'>🐱◌*̥₊ NʏᴀɴCᴀᴛBᴏᴛ - MD◌❐🎋༉</h1>
+
 <div align="center">
 
-## 📢 Aviso importante
+<br>
 
-**NyanCatBot sigue funcionando**, pero actualmente se encuentra en desuso como nuestro proyecto principal.
+## 📢 AVISO IMPORTANTE
 
-Hemos desarrollado **Chill Bot**, un proyecto más nuevo en el que estamos concentrando nuestros esfuerzos y que recomendamos conocer. Esto no significa que NyanCatBot haya dejado de servir: puedes seguir consultando este repositorio y utilizando sus funciones.
+**Este proyecto se encuentra en desuso (mantenimiento limitado).**
 
-Si quieres conocer el nuevo proyecto y formar parte de su comunidad, te invitamos a unirte:
+NyanCatBot-MD **sigue siendo funcional** y puedes continuar usándolo, pero ya no recibirá nuevas funciones.
+Hemos desarrollado un proyecto más completo, moderno y mejor optimizado: **Chill Bot**.
 
-[**➡️ Unirme al grupo de WhatsApp de Chill Bot**](https://chat.whatsapp.com/KiLII7C1ZCE0Ptand7LXCt?s=cl&p=i&iam=2)
+Te invitamos a migrar al nuevo proyecto para disfrutar de mejoras, mayor estabilidad y soporte activo.
 
-</div>
+<a href="https://chat.whatsapp.com/KiLII7C1ZCE0Ptand7LXCt?s=cl&p=i&iam=2" target="blank"><img src="https://img.shields.io/badge/UNIRSE_A_CHILL_BOT-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" /></a>
+<br>
 
 ---
 
-<h1 align='center'>🐱◌*̥₊ NʏᴀɴCᴀᴛBᴏᴛ - MD◌❐🎋༉</h1>
+</div>
 
 <div align="center">
 
@@ -73,7 +76,18 @@ ESCRIBE LOS SIGUIENTES COMANDOS UNO POR UNO:
 ```
 
 ## `COLABORADORES DEL BOT` 
-<a href="https://github.com/SinNombre999"><img src="https://github.com/SinNombre999.png" width="200" height="200" alt="SinNombre999"/></a>
+<table>
+  <tr>
+    <td align="center" width="260">
+      <a href="https://github.com/SinNombre999"><img src="https://github.com/SinNombre999.png" width="200" height="200" alt="SinNombre999"/></a>
+      <br><b>SinNombre999</b>
+    </td>
+    <td align="center" width="260">
+      <a href="https://github.com/yorman-lopez"><img src="https://github.com/yorman-lopez.png" width="200" height="200" alt="Yorman :D"/></a>
+      <br><b>Yorman</b>
+    </td>
+  </tr>
+</table>
 
 <div align="center">
   <h1 align="center">EDITOR Y PROPIETARIO DEL BOT</h1>
@@ -82,3 +96,4 @@ ESCRIBE LOS SIGUIENTES COMANDOS UNO POR UNO:
 
 `NyanCatBot-MD _ By Alberto Acosta`
   ### `Alberto`
+</div>
