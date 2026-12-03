@@ -1,4 +1,4 @@
-import jimp from "jimp"
+import jimp from "jimp-legacy"
 import uploadImage from "../lib/uploadImage.js"
 import uploadFile from "../lib/uploadFile.js"
 
