@@ -1,5 +1,6 @@
 import { generateWAMessageFromContent } from "@whiskeysockets/baileys"
 import { smsg } from './lib/simple.js'
+import { dbg } from './lib/debug.js'
 import { format } from 'util'
 import { fileURLToPath } from 'url'
 import path, { join } from 'path'
@@ -7,7 +8,7 @@ import { unwatchFile, watchFile } from 'fs'
 import chalk from 'chalk'
 
 
-const { proto } = (await import('@whiskeysockets/baileys')).default
+const { proto } = (await import('@whiskeysockets/baileys'))
 const isNumber = x => typeof x === 'number' && !isNaN(x)
 const delay = ms => isNumber(ms) && new Promise(resolve => setTimeout(function () {
     clearTimeout(this)
@@ -391,10 +392,16 @@ export async function handler(chatUpdate) {
         if (typeof m.text !== 'string')
             m.text = ''
 
-        const isROwner = [conn.decodeJid(global.conn.user.id), ...global.owner.map(([number]) => number)].map(v => v.replace(/[^0-9]/g, '') + '@s.whatsapp.net').includes(m.sender)
+        const numOf = j => String((j && typeof j === 'object' ? (j.phoneNumber || j.jid || j.id) : j) || '').split('@')[0].split(':')[0]
+        const sameUser = (p, jid) => !!jid && [p.id, p.lid, p.phoneNumber, p.jid].some(x => x && numOf(x) === numOf(jid))
+        const _meta = m.isGroup ? (conn.chats[m.chat] || {}).metadata : null
+        const _part = _meta?.participants?.find(p => sameUser(p, m.sender) || sameUser(p, m.senderLid))
+        const senderNums = [m.sender, m.senderPn, _part?.phoneNumber, _part?.jid, _part?.id].filter(Boolean).map(numOf)
+        const ownerNums = [conn.decodeJid(global.conn.user.id), ...global.owner.map(([number]) => number)].map(v => String(v).replace(/[^0-9]/g, ''))
+        const isROwner = ownerNums.some(n => senderNums.includes(n))
         const isOwner = isROwner || m.fromMe
-        const isMods = isOwner || global.mods.map(v => v.replace(/[^0-9]/g, '') + '@s.whatsapp.net').includes(m.sender)
-        const isPrems = isROwner || global.prems.map(v => v.replace(/[^0-9]/g, '') + '@s.whatsapp.net').includes(m.sender)
+        const isMods = isOwner || global.mods.map(v => String(v).replace(/[^0-9]/g, '')).some(n => senderNums.includes(n))
+        const isPrems = isROwner || global.prems.map(v => String(v).replace(/[^0-9]/g, '')).some(n => senderNums.includes(n))
 
         if (opts['queque'] && m.text && !(isMods || isPrems)) {
             let queque = this.msgqueque, time = 1000 * 5
@@ -406,8 +413,8 @@ export async function handler(chatUpdate) {
             }, time)
         }
 
-        if (m.isBaileys)
-            return
+        dbg(`msg de ${m.sender} en ${m.chat} fromMe=${m.fromMe} id=${m.id} len=${m.id?.length} texto=${JSON.stringify((m.text || '').slice(0, 40))}`)
+        if (m.isBaileys) { dbg('descartado: isBaileys (id con formato de mensaje enviado por el bot)'); return }
         m.exp += Math.ceil(Math.random() * 10)
 
         let usedPrefix
@@ -415,8 +422,8 @@ export async function handler(chatUpdate) {
 
         const groupMetadata = (m.isGroup ? ((conn.chats[m.chat] || {}).metadata || await this.groupMetadata(m.chat).catch(_ => null)) : {}) || {}
         const participants = (m.isGroup ? groupMetadata.participants : []) || []
-        const user = (m.isGroup ? participants.find(u => conn.decodeJid(u.id) === m.sender) : {}) || {} // User Data
-        const bot = (m.isGroup ? participants.find(u => conn.decodeJid(u.id) == this.user.jid) : {}) || {} // Your Data
+        const user = (m.isGroup ? participants.find(u => sameUser(u, m.sender) || sameUser(u, m.senderLid)) : {}) || {} // User Data
+        const bot = (m.isGroup ? participants.find(u => sameUser(u, this.user.jid) || sameUser(u, this.user.lid)) : {}) || {} // Your Data
         const isRAdmin = user?.admin == 'superadmin' || false
         const isAdmin = isRAdmin || user?.admin == 'admin' || false // Is User Admin?
         const isBotAdmin = bot?.admin || false // Are you Admin?
@@ -510,13 +517,12 @@ export async function handler(chatUpdate) {
                 if (!isAccept)
                     continue
                 m.plugin = name
+                dbg(`comando '${command}' -> plugin ${name} | registrado=${global.db.data.users[m.sender]?.registered} exige_registro=${!!plugin.register} owner=${isOwner}`)
                 if (m.chat in global.db.data.chats || m.sender in global.db.data.users) {
                     let chat = global.db.data.chats[m.chat]
                     let user = global.db.data.users[m.sender]
-                    if (name != 'owner-unbanchat.js' && chat?.isBanned)
-                        return // Except this
-                    if (name != 'owner-unbanuser.js' && user?.banned)
-                        return
+                    if (name != 'owner-unbanchat.js' && chat?.isBanned) { dbg('descartado: chat baneado'); return }
+                    if (name != 'owner-unbanuser.js' && user?.banned) { dbg('descartado: usuario baneado'); return }
                 }
                 if (plugin.rowner && plugin.owner && !(isROwner || isOwner)) { // Both Owner
                     fail('owner', m, this)
@@ -553,7 +559,8 @@ export async function handler(chatUpdate) {
                     continue
                 }
                 if (plugin.register == true && _user.registered == false) { // Butuh daftar?
-                    fail('unreg', m, this)
+                    dbg('bloqueado: usuario no registrado -> se envía aviso /reg')
+                    Promise.resolve(fail('unreg', m, this)).catch(e => console.error('Error enviando aviso de registro:', e))
                     continue
                 }
                 m.isCommand = true
@@ -805,7 +812,7 @@ let date = d.toLocaleDateString('es', { day: 'numeric', month: 'long', year: 'nu
         console.error(e)
     }
 }
-global.dfail = (type, m, conn) => {
+global.dfail = async (type, m, conn) => {
 
     let msg = {
         rowner: '⚠️️ *_Este comando solo puede ser utilizado por el -Creador del bot-_*',
