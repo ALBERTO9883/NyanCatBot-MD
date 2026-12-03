@@ -1,4 +1,4 @@
-import jimp from 'jimp'
+import jimp from 'jimp-legacy'
 
 let handler = async (m, { conn, text }) => {
 	let img = await jimp.read('https://i.imgur.com/nav6WWX.png'),
