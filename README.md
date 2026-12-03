@@ -1,3 +1,20 @@
+<!-- Aviso sobre el estado del proyecto -->
+<div align="center">
+
+## 📢 Aviso importante
+
+**NyanCatBot sigue funcionando**, pero actualmente se encuentra en desuso como nuestro proyecto principal.
+
+Hemos desarrollado **Chill Bot**, un proyecto más nuevo en el que estamos concentrando nuestros esfuerzos y que recomendamos conocer. Esto no significa que NyanCatBot haya dejado de servir: puedes seguir consultando este repositorio y utilizando sus funciones.
+
+Si quieres conocer el nuevo proyecto y formar parte de su comunidad, te invitamos a unirte:
+
+[**➡️ Unirme al grupo de WhatsApp de Chill Bot**](https://chat.whatsapp.com/KiLII7C1ZCE0Ptand7LXCt?s=cl&p=i&iam=2)
+
+</div>
+
+---
+
 <h1 align='center'>🐱◌*̥₊ NʏᴀɴCᴀᴛBᴏᴛ - MD◌❐🎋༉</h1>
 
 <div align="center">
